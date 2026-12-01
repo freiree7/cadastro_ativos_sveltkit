@@ -1,93 +1,105 @@
-# trabalho-final-dev011
+# Ativos.kit — Estudo técnico e prova de conceito
 
+**UNIFEI · DEV011 — Desenvolvimento Web · Grupo 2 · Tema 2: Svelte / SvelteKit**
 
+**Integrantes:** 
 
-## Getting started
+- Felipe Freire Rodrigues de Oliveira
+- Luiz Eduardo de Oliveira Paiva
+- Rickie Moreth Trugilho
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+Apresentação prevista: 03/12/2026 (primeiro grupo do dia, 25 minutos).
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## 1. Objetivo
 
-## Add your files
+Demonstrar, em uma aplicação reduzida e executável localmente, como o Svelte 5 compila componentes reativos e como o SvelteKit organiza rotas, carregamento de dados, ações de formulário e endpoints HTTP. A aplicação permite cadastrar, consultar, filtrar, alternar o status e excluir ativos fictícios. O conceito central é a integração entre interface reativa e servidor no mesmo projeto.
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## 2. Instalação e execução
+
+Pré-requisitos: Node.js 22.12.0 ou superior e npm. Não é necessário Docker, PostgreSQL, conta externa ou chave de API. Os dados são fictícios.
+
+1. Clone o repositório da equipe no GitLab ou extraia o ZIP.
+2. Abra a pasta que contém este `package.json` no VS Code.
+3. Execute no terminal:
+
+```bash
+node --version
+npm --version
+npm install
+npm run dev
+```
+
+Abra http://localhost:3000. O servidor usa porta fixa; se estiver ocupada, encerre o outro servidor (por exemplo, o React da aula) com Ctrl+C ou execute `npm run dev -- --port 3002` e utilize a porta indicada. Mantenha o terminal aberto durante a demonstração. Para encerrar, pressione Ctrl+C.
+
+No PowerShell, se houver bloqueio de `npm.ps1`, utilize `npm.cmd install` e `npm.cmd run dev`, ou Git Bash.
+
+Na primeira instalação, o npm gera `package-lock.json`; revise e versione esse arquivo. Nas instalações seguintes, com o lock presente, prefira `npm ci`. Não versione `node_modules`.
+
+## 3. O que demonstrar
+
+- Página inicial `/`: lista inicial de três ativos, indicadores, cadastro e filtros.
+- Digite `MOU-004` e `Mouse sem fio`; clique em Cadastrar. O total sobe para quatro, e disponíveis para três.
+- Tente cadastrar `MOU-004` novamente: o servidor rejeita o código duplicado.
+- Digite `mouse` no campo de busca: somente o ativo correspondente aparece, sem nova requisição ao servidor.
+- Limpe a busca; altere o status de `MOU-004`. Os indicadores mudam para dois disponíveis e dois em uso.
+- Exclua `MOU-004`: o total volta a três. Limpe filtros se necessário.
+- Abra `/sobre` para mostrar roteamento baseado em arquivos e layout compartilhado.
+- Abra http://localhost:3000/api/ativos no navegador ou envie o GET em `tests/api.http` com a extensão REST Client. O endpoint retorna a lista atual em JSON. As escritas são feitas por form actions (POST), não por PUT/DELETE no endpoint JSON.
+
+## 4. Organização do código
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/rickiemoreth/trabalho-final-dev011.git
-git branch -M main
-git push -uf origin main
+src/
+├── app.html                     # estrutura HTML base
+├── app.css                      # aparência geral e responsividade
+├── lib/
+│   ├── components/Indicador.svelte # componente reutilizável ($props)
+│   └── server/ativos.js         # dados fictícios e regras do servidor
+└── routes/
+    ├── +layout.svelte           # cabeçalho e rodapé comuns
+    ├── +page.svelte             # painel e reatividade
+    ├── +page.server.js          # load e actions
+    ├── sobre/+page.svelte       # rota /sobre
+    └── api/ativos/+server.js    # GET /api/ativos
+tests/
+├── api.http                     # requisições para REST Client
+└── roteiro-manual.md            # validação da integração
 ```
 
-## Integrate with your tools
+## 5. Testes e validação
 
-* [Set up project integrations](https://gitlab.com/rickiemoreth/trabalho-final-dev011/-/settings/integrations)
+Para verificar a compilação da aplicação, execute:
 
-## Collaborate with your team
+```bash
+npm run build
+```
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+A validação das funcionalidades é realizada por meio dos testes manuais descritos em `tests/roteiro-manual.md`.
 
-## Test and Deploy
+O endpoint HTTP pode ser testado utilizando as requisições disponíveis em `tests/api.http`.
 
-Use the built-in continuous integration in GitLab.
+## 6. Limites e decisões de escopo
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+- Dados armazenados apenas na memória do processo servidor; reiniciar o processo restaura os três ativos iniciais. A página pode ser atualizada sem perder dados enquanto o processo permanecer ativo.
+- Sem autenticação, persistência em banco, concorrência distribuída ou publicação em produção. Não cadastrar dados reais.
+- A atualização modifica o status, não todos os campos do ativo. O endpoint JSON é somente leitura; alterações ocorrem por form actions.
+- O filtro reativo necessita JavaScript no navegador; os formulários têm comportamento HTML normal mesmo sem o aprimoramento JavaScript.
+- Não há alegação de que Svelte seja sempre mais rápido que React ou Vue. A escolha depende da equipe, ecossistema, arquitetura e necessidade de renderização.
 
-***
+## 7. Quando escolher esta tecnologia?
 
-# Editing this README
+Svelte é interessante para interfaces interativas baseadas em componentes com reatividade explícita e sintaxe próxima de HTML, CSS e JavaScript. SvelteKit é adequado quando, além dos componentes, o projeto precisa de rotas, páginas renderizadas no servidor, carregamento de dados, formulários ou endpoints integrados. Também pode ser usado para páginas pré-renderizadas onde apropriado. Em equipes que já dominam outro ecossistema ou precisam de bibliotecas específicas, avalie custo de migração, suporte e requisitos. Para um HTML estático simples, um framework pode ser desnecessário.
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+## 8. Referências técnicas (documentação oficial)
 
-## Suggestions for a good README
+- Svelte — visão geral: https://svelte.dev/docs/svelte/overview
+- Reatividade: https://svelte.dev/docs/svelte/$state e https://svelte.dev/docs/svelte/$derived
+- Propriedades: https://svelte.dev/docs/svelte/$props
+- SvelteKit — introdução: https://svelte.dev/docs/kit/introduction
+- Rotas: https://svelte.dev/docs/kit/routing
+- Carregamento: https://svelte.dev/docs/kit/load
+- Ações: https://svelte.dev/docs/kit/form-actions
+- Renderização: https://svelte.dev/docs/kit/page-options
+- Vite: https://vite.dev/guide/
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+Consulta em 01/12/2026. O projeto usa a linha SvelteKit 2 e a sintaxe de runes do Svelte 5.
