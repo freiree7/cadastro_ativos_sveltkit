@@ -1,0 +1,50 @@
+
+> dev011-svelte-ativos@1.0.0 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: lista os ativos sem expor as referências internas
+ok 1 - lista os ativos sem expor as referências internas
+  ---
+  duration_ms: 3.891784
+  type: 'test'
+  ...
+# Subtest: cadastra e normaliza código e nome
+ok 2 - cadastra e normaliza código e nome
+  ---
+  duration_ms: 1.34788
+  type: 'test'
+  ...
+# Subtest: rejeita código duplicado sem distinguir maiúsculas
+ok 3 - rejeita código duplicado sem distinguir maiúsculas
+  ---
+  duration_ms: 2.040071
+  type: 'test'
+  ...
+# Subtest: rejeita valores vazios e tamanhos inválidos
+ok 4 - rejeita valores vazios e tamanhos inválidos
+  ---
+  duration_ms: 0.320563
+  type: 'test'
+  ...
+# Subtest: alterna o status nos dois sentidos
+ok 5 - alterna o status nos dois sentidos
+  ---
+  duration_ms: 0.20597
+  type: 'test'
+  ...
+# Subtest: exclui registro e rejeita código desconhecido
+ok 6 - exclui registro e rejeita código desconhecido
+  ---
+  duration_ms: 0.28538
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 107.427354

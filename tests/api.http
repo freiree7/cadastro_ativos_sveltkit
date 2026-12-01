@@ -1,0 +1,8 @@
+# Inicie o projeto com npm run dev antes de enviar a requisição.
+# O endpoint REST desta PoC é apenas de leitura.
+GET http://localhost:3000/api/ativos
+Accept: application/json
+
+###
+# Página de apresentação da arquitetura (HTML)
+GET http://localhost:3000/sobre
