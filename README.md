@@ -1,4 +1,4 @@
-# Ativos.kit — Estudo técnico e prova de conceito
+#Ativos.kit — Estudo técnico e prova de conceito
 
 **UNIFEI · DEV011 — Desenvolvimento Web · Grupo 2 · Tema 2: Svelte / SvelteKit**
 
