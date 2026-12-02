@@ -56,7 +56,7 @@ src/
 │   ├── components/Indicador.svelte # componente reutilizável ($props)
 │   └── server/ativos.js         # dados fictícios e regras do servidor
 └── routes/
-    ├── +layout.svelte           # cabeçalho e rodapé comuns
+    ├── +layout.svelte           # cabeçalho e navegação compartilhados
     ├── +page.svelte             # painel e reatividade
     ├── +page.server.js          # load e actions
     ├── sobre/+page.svelte       # rota /sobre
@@ -64,6 +64,11 @@ src/
 tests/
 ├── api.http                     # requisições para REST Client
 └── roteiro-manual.md            # validação da integração
+docs/
+├── ARQUITETURA.md
+└── COLABORACAO.md
+apresentacao/
+└── Svelte-SvelteKit.pdf
 ```
 
 ## 5. Testes e validação
@@ -77,6 +82,9 @@ npm run build
 A validação das funcionalidades é realizada por meio dos testes manuais descritos em `tests/roteiro-manual.md`.
 
 O endpoint HTTP pode ser testado utilizando as requisições disponíveis em `tests/api.http`.
+
+Os testes manuais foram realizados por todos os integrantes
+da equipe para verificar o funcionamento da aplicação.
 
 ## 6. Limites e decisões de escopo
 
@@ -103,3 +111,9 @@ Svelte é interessante para interfaces interativas baseadas em componentes com r
 - Vite: https://vite.dev/guide/
 
 Consulta em 01/12/2026. O projeto usa a linha SvelteKit 2 e a sintaxe de runes do Svelte 5.
+
+## 9. Documentação complementar
+
+- [Arquitetura](docs/ARQUITETURA.md)
+- [Colaboração](docs/COLABORACAO.md)
+- [Apresentação](apresentacao/Svelte-SvelteKit.pdf)
