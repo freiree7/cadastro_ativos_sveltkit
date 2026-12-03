@@ -1,14 +1,6 @@
-#Ativos.kit — Estudo técnico e prova de conceito
+# Estudo técnico e prova de conceito - Svelte/SvelteKit
 
-**UNIFEI · DEV011 — Desenvolvimento Web · Grupo 2 · Tema 2: Svelte / SvelteKit**
 
-**Integrantes:** 
-
-- Felipe Freire Rodrigues de Oliveira
-- Luiz Eduardo de Oliveira Paiva
-- Rickie Moreth Trugilho
-
-Apresentação prevista: 03/12/2026 (primeiro grupo do dia, 25 minutos).
 
 ## 1. Objetivo
 
@@ -61,14 +53,7 @@ src/
     ├── +page.server.js          # load e actions
     ├── sobre/+page.svelte       # rota /sobre
     └── api/ativos/+server.js    # GET /api/ativos
-tests/
-├── api.http                     # requisições para REST Client
-└── roteiro-manual.md            # validação da integração
-docs/
-├── ARQUITETURA.md
-└── COLABORACAO.md
-apresentacao/
-└── Svelte-SvelteKit.pdf
+
 ```
 
 ## 5. Testes e validação
@@ -112,8 +97,3 @@ Svelte é interessante para interfaces interativas baseadas em componentes com r
 
 Consulta em 01/12/2026. O projeto usa a linha SvelteKit 2 e a sintaxe de runes do Svelte 5.
 
-## 9. Documentação complementar
-
-- [Arquitetura](docs/ARQUITETURA.md)
-- [Colaboração](docs/COLABORACAO.md)
-- [Apresentação](apresentacao/Svelte-SvelteKit.pdf)

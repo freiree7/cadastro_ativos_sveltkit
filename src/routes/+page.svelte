@@ -7,7 +7,7 @@
     let busca = $state("");
     let filtro = $state("Todos");
 
-    // Os valores são recalculados quando suas dependências mudam.
+    // os valores são recalculados quando suas dependências mudam.
     let disponiveis = $derived(
         data.ativos.filter((a) => a.status === "Disponível").length,
     );

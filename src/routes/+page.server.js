@@ -1,12 +1,11 @@
 import { fail } from '@sveltejs/kit';
 import { repositorio } from '$lib/server/ativos.js';
 
-// Carrega dados no servidor antes de renderizar a página.
+
 export function load() {
     return { ativos: repositorio.listar() };
 }
 
-// Cada ação recebe um POST de um formulário HTML.
 export const actions = {
     cadastrar: async ({ request }) => {
         const campos = await request.formData();

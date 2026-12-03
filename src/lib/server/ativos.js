@@ -1,4 +1,3 @@
-// Repositório em memória, exclusivo do servidor. Não é um banco de dados.
 export function criarRepositorio(iniciais = []) {
     let ativos = iniciais.map(ativo => ({ ...ativo }));
 
@@ -34,7 +33,6 @@ export function criarRepositorio(iniciais = []) {
     return { listar, cadastrar, alternarStatus, excluir };
 }
 
-// Dados fictícios para uma demonstração reproduzível.
 export const repositorio = criarRepositorio([
     { codigo: 'NTB-001', nome: 'Notebook de laboratório', status: 'Disponível' },
     { codigo: 'MON-002', nome: 'Monitor 24 polegadas', status: 'Em uso' },
